@@ -1,0 +1,14 @@
+#tc-weather-menu{display:flex;align-items:center;gap:12px;width:100%;padding:15px 17px;border:0;border-radius:8px;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:left}#tc-weather-menu:hover,#tc-weather-menu.tc-active{background:#e8effb;color:#294779}#tc-weather-panel{position:fixed;top:0;bottom:0;right:0;width:auto;height:100%;border:0;z-index:2147483646;background:#edf1f7;box-sizing:border-box}
+/* Scoped visual changes: original navigation state is never modified. */
+html.tc-weather-open #app .tc-weather-summary-inactive {
+  background: transparent !important; background-image: none !important;
+  color: #fff !important; box-shadow: none !important; border-color: transparent !important;
+}
+html.tc-weather-open #app .tc-weather-summary-inactive :is(span,svg,i) {color: inherit !important;}
+html.tc-weather-open #app .tc-weather-summary-inactive::before,
+html.tc-weather-open #app .tc-weather-summary-inactive::after {display:none !important;}
+html.tc-weather-open #tc-weather-menu.tc-active {
+  background:#e8effb !important; color:#294779 !important;
+  box-shadow:inset 3px 0 #a5c4fa; border-radius:8px;
+}
+#tc-weather-menu:focus-visible {outline:2px solid #afc9fa;outline-offset:2px;}

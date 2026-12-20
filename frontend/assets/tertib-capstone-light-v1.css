@@ -1,0 +1,72 @@
+/* TERTIB CAPSTONE LIGHT V1 — dashboard only, no JS/API changes */
+body:has(.app-shell), .app-shell, .app-shell .main {background:#f1f5f9!important;color:#1e293b!important;font-family:system-ui,'Segoe UI',Arial,sans-serif!important;font-size:14px!important}
+.app-shell .sidebar {background:#fff!important;color:#1e293b!important;border-right:1px solid #dbe4ee!important;overflow-y:auto!important}
+.app-shell .sidebar-head,.app-shell .sidebar-bottom,.app-shell .sidebar-version {border-color:#e2e8f0!important}
+.app-shell .sidebar .brand-title {color:#172b4d!important;font-size:21px!important}
+.app-shell .sidebar .brand-sub {color:#475569!important;font-size:13px!important}
+.app-shell .sidebar-section-label {color:#52657b!important;font-size:11px!important;letter-spacing:1px!important}
+.app-shell .sidebar .nav button {color:#334155!important;font-size:15px!important;min-height:48px!important;height:auto!important;padding:12px 13px!important;background:transparent!important}
+.app-shell .sidebar .nav .icon,.app-shell .sidebar .logout-btn .icon {color:#52657b!important}
+.app-shell .sidebar .nav button:hover,.app-shell .sidebar .logout-btn:hover {background:#eff6ff!important;color:#1d4ed8!important}
+.app-shell .sidebar .nav button.active {background:#2563eb!important;color:#fff!important;box-shadow:none!important}
+.app-shell .sidebar .nav button.active .icon {color:#fff!important}
+.app-shell .sidebar .nav button.active::before {background:#bfdbfe!important}
+.app-shell .sidebar .logout-btn {color:#334155!important;font-size:14px!important}
+.app-shell .sidebar-version {color:#64748b!important;font-size:12px!important}
+.app-shell .topbar {height:auto!important;min-height:116px!important;flex-wrap:wrap!important;background:#fff!important;border-color:#e2e8f0!important}
+.app-shell .top-kicker {font-size:11px!important;color:#52657b!important}
+.app-shell .page-heading h1 {font-size:32px!important;line-height:1.15!important;color:#172b4d!important}
+.app-shell .page-heading p {font-size:14px!important;line-height:1.5!important;color:#475569!important}
+.app-shell .top-actions {gap:12px!important;flex-wrap:wrap!important;max-width:100%!important}
+.app-shell .system-clock span,.app-shell .system-clock small,.app-shell .top-user span {font-size:12px!important;color:#475569!important}
+.app-shell .system-clock strong {font-size:22px!important}
+.app-shell .top-user strong,.app-shell .top-user-avatar {font-size:14px!important}
+.app-shell .metric-label {font-size:14px!important;color:#1e293b!important}
+.app-shell .metric-value {font-size:32px!important}
+.app-shell .metric-note {font-size:13px!important;color:#475569!important;white-space:normal!important;line-height:1.4!important}
+.app-shell #metricGrid .metric-card {padding:14px!important;gap:10px!important;grid-template-columns:52px minmax(0,1fr) 14px!important}
+.app-shell .dash-card-title h3,.app-shell .v23-card-head h2,.app-shell .v23-section-title h2,.app-shell .v24-entry-head h2 {font-size:20px!important;line-height:1.25!important;color:#172b4d!important}
+.app-shell .dash-card-title p,.app-shell .chart-legend,.app-shell .table-empty span {font-size:13px!important;color:#475569!important;line-height:1.45!important}
+.app-shell .trend-actions {flex-wrap:wrap!important;gap:8px!important}
+.app-shell .chart-x-label,.app-shell .chart-y-label {font-size:12px!important;fill:#475569!important}
+.app-shell .system-row {min-height:60px!important;padding:8px 0!important}
+.app-shell .system-row-main strong,.app-shell .table-empty strong {font-size:14px!important;color:#1e293b!important}
+.app-shell .system-row-main span {font-size:12px!important;color:#475569!important;white-space:normal!important;max-width:none!important}
+.app-shell .system-badge,.app-shell .status-chip,.app-shell .event-kind {font-size:12px!important}
+.app-shell .btn,.app-shell .range-btn,.app-shell .table-link,.app-shell .v23-export,.app-shell .v23-filter-buttons button,.app-shell .v23-main-button,.app-shell .v23-file-picker button,.app-shell .v24-btn,.app-shell .v24-back-btn,.app-shell .v24-save-btn {font-size:13px!important;min-height:40px!important;line-height:1.25!important}
+.app-shell .btn-primary,.app-shell .v23-export,.app-shell .v23-filter-buttons .primary,.app-shell .v23-main-button,.app-shell .v24-btn.primary,.app-shell .v24-save-btn:not(:disabled) {background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.app-shell .v23-card-head {flex-wrap:wrap!important}
+.app-shell .v23-card-head>div:first-child>span,.app-shell .v23-section-title>span,.app-shell .v24-entry-head>div:first-child>span,.app-shell .v23-filter-grid label>span,.app-shell .v23-form-field>span,.app-shell .v23-ocr-fields label>span,.app-shell .v25-ship-context label {font-size:12px!important;color:#475569!important;letter-spacing:.45px!important}
+.app-shell .v23-mode,.app-shell .v23-count {font-size:12px!important}
+.app-shell .v23-filter-grid {grid-template-columns:repeat(auto-fit,minmax(165px,1fr))!important;gap:12px!important;padding:16px!important}
+.app-shell .v23-filter-grid input,.app-shell .v23-filter-grid select,.app-shell .v23-form-field select,.app-shell .v23-ocr-fields input,.app-shell .v25-ship-context select {font-size:14px!important;height:44px!important;color:#334155!important;border-color:#cbd5e1!important;background:#fff!important}
+.app-shell .v23-filter-buttons {justify-content:flex-start!important;flex-wrap:wrap!important}
+.app-shell .v23-filter-buttons button {height:44px!important}
+.app-shell .v23-table-wrap,.app-shell .dash-table-wrap,.app-shell .table-wrap,.app-shell .v24-health-table-scroll {overflow-x:auto!important;scrollbar-width:auto!important;scrollbar-color:#94a3b8 #f1f5f9!important}
+.app-shell .v23-table-wrap::-webkit-scrollbar,.app-shell .dash-table-wrap::-webkit-scrollbar,.app-shell .table-wrap::-webkit-scrollbar,.app-shell .v24-health-table-scroll::-webkit-scrollbar {height:10px!important;display:block!important}
+.app-shell .v23-table-wrap::-webkit-scrollbar-thumb,.app-shell .dash-table-wrap::-webkit-scrollbar-thumb,.app-shell .table-wrap::-webkit-scrollbar-thumb,.app-shell .v24-health-table-scroll::-webkit-scrollbar-thumb {background:#94a3b8!important;border-radius:6px}
+.app-shell .v23-table {min-width:1180px!important}
+.app-shell .v23-health-table {min-width:1650px!important}
+.app-shell .v23-table thead th,.app-shell .dash-table th,.app-shell .table th,.app-shell .v24-health-entry-table thead th {font-size:12px!important;line-height:1.4!important;color:#334155!important;background:#f1f5f9!important;padding:13px 12px!important}
+.app-shell .v23-table tbody td,.app-shell .dash-table td,.app-shell .table td {font-size:14px!important;line-height:1.5!important;color:#334155!important;padding:12px!important}
+.app-shell .v23-table tbody tr:hover td,.app-shell .dash-table tbody tr:hover td {background:#f8fafc!important}
+.app-shell .v23-status {font-size:12px!important;min-height:29px!important}
+.app-shell .v23-status.ok {color:#166534!important}.app-shell .v23-status.warn {color:#854d0e!important}.app-shell .v23-status.danger {color:#991b1b!important}
+.app-shell .v23-proof {width:100px!important;height:56px!important}
+.app-shell .v23-health-top-action {font-size:13px!important;flex:0 1 270px!important;min-height:44px!important}
+.app-shell .v23-health-stats article {background:#fff!important;box-shadow:none!important;border:1px solid #dbe4ee!important;border-left:4px solid var(--cap-accent,#2563eb)!important;color:#1e293b!important}
+.app-shell .v23-health-stats .total {--cap-accent:#2563eb}.app-shell .v23-health-stats .normal {--cap-accent:#16803d}.app-shell .v23-health-stats .attention {--cap-accent:#b45309}.app-shell .v23-health-stats .danger {--cap-accent:#b91c1c}.app-shell .v23-health-stats .complaint {--cap-accent:#64748b}
+.app-shell .v23-health-stats article>span {font-size:12px!important;color:#475569!important;letter-spacing:.45px!important}
+.app-shell .v23-health-stats article>strong {font-size:30px!important;color:#1e293b!important}
+.app-shell .v23-health-stats article>small {font-size:13px!important;color:#475569!important}
+.app-shell .v24-cell-input,.app-shell .v24-progress-box strong,.app-shell .v23-file-picker span,.app-shell .v23-preview span,.app-shell .v25-ship-note {font-size:14px!important}
+.app-shell .v24-cell-input {height:42px!important}.app-shell textarea.v24-cell-input {height:62px!important}
+.app-shell .v24-health-entry-table {min-width:1650px!important}
+.app-shell .v24-progress-box span,.app-shell .v25-entry-title small {font-size:12px!important}
+/* Live View: retain black video stage and all Grid 9/fullscreen sizing. */
+.app-shell .sw-live-heading p,.app-shell .sw-live-badges span,.app-shell .sw-live-action {font-size:13px!important}
+.app-shell .sw-camera-copy strong {font-size:13px!important}.app-shell .sw-camera-copy span,.app-shell .sw-live-status,.app-shell .sw-camera-select {font-size:12px!important}
+.app-shell :is(button,input,select,textarea):focus-visible {outline:2px solid #2563eb!important;outline-offset:2px!important}
+@media(max-width:1450px){.app-shell #metricGrid {grid-template-columns:repeat(2,minmax(0,1fr))!important}.app-shell .dashboard-primary-grid {grid-template-columns:1fr!important}}
+@media(max-width:1050px){.app-shell .top-actions{justify-content:flex-start!important}.app-shell .v24-health-footer{grid-template-columns:1fr!important}}
+@media(max-width:760px){.app-shell #metricGrid{grid-template-columns:1fr!important}.app-shell .sidebar-bottom{display:block!important}.app-shell .sidebar .nav button{min-height:44px!important}.app-shell .topbar .page-heading h1{font-size:26px!important}.app-shell .v23-filter-grid{grid-template-columns:1fr!important}.app-shell .top-actions{width:100%!important}.app-shell .system-clock{min-width:0!important}.app-shell .v23-health-top-action{flex:1 1 100%!important}}

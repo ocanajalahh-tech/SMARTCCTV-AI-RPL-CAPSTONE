@@ -1,0 +1,16 @@
+/* TERTIB CAPSTONE V3: hanya warna sidebar */
+.app-shell .sidebar {background:#2458a4!important;color:#fff!important;border-right:1px solid #2458a4!important}
+.app-shell .sidebar-head,.app-shell .sidebar-bottom,.app-shell .sidebar-version {border-color:rgba(255,255,255,.22)!important}
+.app-shell .sidebar .brand-title {color:#fff!important}
+.app-shell .sidebar .brand-sub {color:#e1edff!important}
+.app-shell .sidebar .brand-mark {background:#fff!important;border-radius:50%!important}
+.app-shell .sidebar-section-label {color:#d4e5ff!important}
+.app-shell .sidebar .nav button,.app-shell .sidebar .logout-btn {color:#f5f9ff!important;background:transparent!important}
+.app-shell .sidebar .nav .icon,.app-shell .sidebar .logout-btn .icon {color:#e1edff!important}
+.app-shell .sidebar .nav button:hover,.app-shell .sidebar .logout-btn:hover {background:#376ab1!important;color:#fff!important}
+.app-shell .sidebar .nav button.active,.app-shell .sidebar .nav button.active:hover {background:#e8f1ff!important;color:#194783!important;box-shadow:none!important}
+.app-shell .sidebar .nav button.active .icon {color:#194783!important}
+.app-shell .sidebar .nav button.active::before {background:#83baff!important}
+.app-shell .sidebar .nav button:focus-visible,.app-shell .sidebar .logout-btn:focus-visible {outline:2px solid #fff!important;outline-offset:2px!important}
+.app-shell .sidebar-version,.app-shell .sidebar .side-system small {color:#d4e5ff!important}
+.app-shell .sidebar .side-system strong {color:#fff!important}

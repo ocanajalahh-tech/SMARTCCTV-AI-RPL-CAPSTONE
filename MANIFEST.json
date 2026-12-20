@@ -1,0 +1,284 @@
+[
+  {
+    "file": "frontend/index.html",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/index.html",
+    "sanitized": false,
+    "sha256": "c3229a0a755162a8ae75b8c1121c6b06498eaa28b138092b9ddcb6fd253f86e2"
+  },
+  {
+    "file": "frontend/auth/login.js",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/auth/login.js",
+    "sanitized": false,
+    "sha256": "2db29c1b05f8b455551ce3456800a52c9a255a37977269f6646470bd04f66b79"
+  },
+  {
+    "file": "frontend/auth/auth.css",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/auth/auth.css",
+    "sanitized": false,
+    "sha256": "b9cf1fe5b92b39e1d1fadc8aa7b551daaede288058629f7046fceabd72a5a7a6"
+  },
+  {
+    "file": "frontend/login/index.html",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/login/index.html",
+    "sanitized": false,
+    "sha256": "ce0e1390f50f32ce65134f1eacf259140fd458232c7689abd8d4d842d149024c"
+  },
+  {
+    "file": "frontend/logout/index.html",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/logout/index.html",
+    "sanitized": false,
+    "sha256": "53d54aab7e76b973d33cfe6d2a05c6cb23c1c22081b5ee0392661f767b9bcdd6"
+  },
+  {
+    "file": "frontend/assets/app-capstone-kapal-v1.js",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/app-capstone-kapal-v1.js",
+    "sanitized": true,
+    "sha256": "6fe72390157c193c8f6baa9849c670776bc95751c09d6b41690dbbe33f396647"
+  },
+  {
+    "file": "frontend/assets/app.css",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/app.css",
+    "sanitized": false,
+    "sha256": "53e5335ac9809c74efa1142d019b634383ffb56677299fd438491a3c5d18416b"
+  },
+  {
+    "file": "frontend/assets/tertib-capstone-light-v1.css",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/tertib-capstone-light-v1.css",
+    "sanitized": false,
+    "sha256": "62e59c62f6e0458b11de54d02bfbb60a25a6757c3381beba3471ab889bcd25c1"
+  },
+  {
+    "file": "frontend/assets/tertib-capstone-sidebar-v3.css",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/tertib-capstone-sidebar-v3.css",
+    "sanitized": false,
+    "sha256": "b714dec7f86e6bf53e338c6cd85b7471f69176dd02253e4c684c1f6306a287c8"
+  },
+  {
+    "file": "frontend/assets/tertib-weather-v4.js",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/tertib-weather-v4.js",
+    "sanitized": false,
+    "sha256": "2f331563d606aaed902a62053cdd502ea340d909f15615856a81d8a226384d6b"
+  },
+  {
+    "file": "frontend/assets/tertib-weather-v4.css",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/tertib-weather-v4.css",
+    "sanitized": false,
+    "sha256": "3fe5fbad515ede6036d67a3e598bdb97894cb2a4dc642bf06fcc2d8dd3a2acf3"
+  },
+  {
+    "file": "frontend/assets/tertib-weather-v4-page.js",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/tertib-weather-v4-page.js",
+    "sanitized": false,
+    "sha256": "e10aedbe93a7a9a3bb3716274ff8565ef7c8794bbd6cef76c483d491a4c7b9a7"
+  },
+  {
+    "file": "frontend/assets/tertib-weather-v4-page.css",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/frontend/assets/tertib-weather-v4-page.css",
+    "sanitized": false,
+    "sha256": "5e48ae0fd5d27f5785a7283e3e8c5f1173e58b3a635b3a10c322e5942b83db31"
+  },
+  {
+    "file": "backend/core/capstone_apd_report.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/capstone_apd_report.py",
+    "sanitized": true,
+    "sha256": "d8712ec18ffe265f868415370a330ba928f01a01c98a22ccb34be2e072505aed"
+  },
+  {
+    "file": "backend/core/capstone_kapal_api.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/capstone_kapal_api.py",
+    "sanitized": false,
+    "sha256": "def392282831428207082473be24fb05d445264312e9974c70e9e062990987cb"
+  },
+  {
+    "file": "backend/core/capstone_live_registry_v1.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/capstone_live_registry_v1.py",
+    "sanitized": false,
+    "sha256": "30ae06d7f7d79c18a06cab8d0da25c7d7cfb56f715576aa7bb8749d043ec0ad3"
+  },
+  {
+    "file": "backend/core/capstone_live_2kapal.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/capstone_live_2kapal.py",
+    "sanitized": false,
+    "sha256": "675435ca106fe1a11ddd2fdf290412c012db597494883c1b727b0fb8dc0ad843"
+  },
+  {
+    "file": "backend/core/lautara_weather_bridge.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/lautara_weather_bridge.py",
+    "sanitized": true,
+    "sha256": "43d9b06fe6d9757aeb56e6b72124308beedfb10d5bbf15bd119909a1ef2b3a8a"
+  },
+  {
+    "file": "backend/core/models.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/models.py",
+    "sanitized": false,
+    "sha256": "e1ca1fb8b7fb05715ddc650baed3f42c597f82513f9cff35cb557556d504f556"
+  },
+  {
+    "file": "backend/core/ship_scope.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/core/ship_scope.py",
+    "sanitized": false,
+    "sha256": "7fca31aa7f0fc4198698cd30a26c912483783c825ed6cf98310b89bc54da4bd1"
+  },
+  {
+    "file": "backend/requirements.txt",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/requirements.txt",
+    "sanitized": false,
+    "sha256": "bcf4d221a2df6cb380366e2f59809def98abe582e7496c24e6199afe54fc3d04"
+  },
+  {
+    "file": "backend/capstone_routes_audit.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/website/backend/latihan1/urls.py (excerpt)",
+    "sanitized": false,
+    "sha256": "91e12a38b18549bde45696817a00c7a14b486ff5c217e9c2efc24a2da348925c"
+  },
+  {
+    "file": "sistem-cerdas/apd/tertib_apd_helm_wearpack_v3.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/sistem_cerdas/apd/tertib_apd_helm_wearpack_v3.py",
+    "sanitized": true,
+    "sha256": "f65cddd181b64150e6665e2bfd202fb3317e26b7263c4d45bfc162d2434b69a2"
+  },
+  {
+    "file": "sistem-cerdas/kapal/tertib_dashboard_ai_2kapal_v2.py",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/sistem_cerdas/apd/tertib_dashboard_ai_2kapal_v2.py",
+    "sanitized": true,
+    "sha256": "ec95bd66cbe284037619d92bbcfc4ee9aa66d399f2cf284377017c32bf20db53"
+  },
+  {
+    "file": "sistem-cerdas/apd/requirements.txt",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/sistem_cerdas/apd/requirements.txt",
+    "sanitized": false,
+    "sha256": "b8d3feba11168149bfe649f0af844ca03f7e0f738503e4e83f20b43a0dfcaa63"
+  },
+  {
+    "file": "sistem-cerdas/kapal/requirements.txt",
+    "source": "CAPSTONE_TERTIB_AUDIT_20261215_153441/sistem_cerdas/kapal/model/requirements.txt",
+    "sanitized": false,
+    "sha256": "201c28f40a1a2d5d62900fcd4c4f764f1163279b41fa1a69defe1e8934ee450b"
+  },
+  {
+    "file": "backend/core/capstone_dcu_records_v7.py",
+    "source": "DCU_DELETE_REPORT_V9_5/capstone_dcu_records_v7.py",
+    "sanitized": false,
+    "sha256": "1fa3fe4120a1de8bebaeaa2a0a1b01e7e071ebf4d71b45e631a5dfeca78947a5"
+  },
+  {
+    "file": "backend/core/capstone_dcu_sources_v94.py",
+    "source": "DCU_DELETE_REPORT_V9_5/capstone_dcu_sources_v94.py",
+    "sanitized": false,
+    "sha256": "a78fc2ff7ac5c6a22d294ff4e8431d69f806156f828af742c3e6fc5bcf63ed29"
+  },
+  {
+    "file": "backend/core/capstone_dcu_delete_v95.py",
+    "source": "DCU_DELETE_REPORT_V9_5/capstone_dcu_delete_v95.py",
+    "sanitized": false,
+    "sha256": "9b32b61836058313c2dfb7644d9e7ed80e9b9217f20a4d1b554c2549f1afba0a"
+  },
+  {
+    "file": "backend/core/capstone_dcu_preview.py",
+    "source": "DCU_WEB_PREVIEW_V1/capstone_dcu_preview.py",
+    "sanitized": true,
+    "sha256": "5717e358cd611f17836e1cba19f4e08be08a130d0115dba656a020b358127969"
+  },
+  {
+    "file": "frontend/assets/capstone-dcu-approved-ui-v95.js",
+    "source": "DCU_DELETE_REPORT_V9_5/dcu_ui_v95.js",
+    "sanitized": false,
+    "sha256": "b36273cb9b4c589baaba9354bb82158b9c6f53a9bd82512dbd597e062982e5dc"
+  },
+  {
+    "file": "frontend/assets/capstone-dcu-approved-ui-v3.css",
+    "source": "DCU_UI_UX_V3_FIX/dcu_ui.css",
+    "sanitized": false,
+    "sha256": "85cf23b237f536b89ba178cfef7d023f3b0ba1c662c351b4183ef7bc288871af"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/adaptive_v61.py",
+    "source": "DCU_FIELD_REFINEMENT_V6_1/adaptive_v61.py",
+    "sanitized": false,
+    "sha256": "9efcfdb19374b5f19289b1c49a1dc7ae40ebb9786813d802cbf5f8aa0a56d8dc"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/quality_v61.py",
+    "source": "DCU_FIELD_REFINEMENT_V6_1/quality_v61.py",
+    "sanitized": false,
+    "sha256": "bfe9ede3ef623f6e2089472895e93956e494fe948fe0dd512136e16b57e6606f"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/test_quality_v61.py",
+    "source": "DCU_FIELD_REFINEMENT_V6_1/test_quality_v61.py",
+    "sanitized": false,
+    "sha256": "34cc7bdf857b2a77b14e268d486fcc6e804b429265766d805ce9a7f5e4e145ee"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/engine.py",
+    "source": "DCU_FIELD_REFINEMENT_V6_1/engine_v61.py",
+    "sanitized": false,
+    "sha256": "5370033f8495ae7403a6d4868e340a0ceb93e589974ee910e6fba30150d5c815"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/field_v6.py",
+    "source": "DCU_INTELLIGENT_FIELD_V6/field_v6.py",
+    "sanitized": false,
+    "sha256": "b9aaee9e5ade551b93e1e81528a8fc39083773ea163442265c24b91b583107e4"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/engine_v4.py",
+    "source": "DCU_PREPROCESSING_V4/engine_v4.py",
+    "sanitized": false,
+    "sha256": "771feaa244184b5bcf2472ca36214048755ae9923fca673511601252d3fbf698"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/align_v4.py",
+    "source": "DCU_PREPROCESSING_V4/align_v4.py",
+    "sanitized": true,
+    "sha256": "79ca6aa79ca8a371db83baf5752a433d7cbf8b11adac15b180a4632f197b2f4f"
+  },
+  {
+    "file": "sistem-cerdas/dcu/web_preview/roi.json",
+    "source": "DCU_WEB_PREVIEW_V1/roi.json",
+    "sanitized": false,
+    "sha256": "1a54efcd4bfc33d924404e49dee2e2b4cb97753441437728477416c935a36daf"
+  },
+  {
+    "file": "sistem-cerdas/dcu/training/prepare.py",
+    "source": "DCU_TRAINING_V1/prepare.py",
+    "sanitized": false,
+    "sha256": "829603742f36da709df32c6101bf7571246a4d1eb1088afe9bfe906ed051b50e"
+  },
+  {
+    "file": "sistem-cerdas/dcu/training/run.sh",
+    "source": "DCU_TRAINING_V1/run.sh",
+    "sanitized": false,
+    "sha256": "10938ec8b1c7eb59912c062db7eb2f38f0b3863d370eee42166b567ea88f3bd5"
+  },
+  {
+    "file": "database/schema_dcu_v7.sql",
+    "source": "DCU_DATABASE_V7/schema.sql",
+    "sanitized": false,
+    "sha256": "488dc90b3b8f1f62549643026636066e7918f718aea3f054dc553d363bae6fa5"
+  },
+  {
+    "file": "database/schema_dcu_sources_v94.sql",
+    "source": "DCU_ORIGINAL_PDF_V9_4/schema.sql",
+    "sanitized": false,
+    "sha256": "8fb843b51117d48b4c1a593697a346e2f3a30dbe78cafde75356a93a8e6d1bf9"
+  },
+  {
+    "file": "testing/dcu/test_records.py",
+    "source": "DCU_DATABASE_V7/test_records.py",
+    "sanitized": true,
+    "sha256": "2df8efdf4adb67e8734e7e58b12a0ff9d01396666fa79c794af6bb5713834b9c"
+  },
+  {
+    "file": "testing/dcu/test_sources.py",
+    "source": "DCU_ORIGINAL_PDF_V9_4/test_sources.py",
+    "sanitized": true,
+    "sha256": "ee51efbd64ad667b360d3731d18ba20089bc6e802ff8080c2b96227aa4a7949b"
+  },
+  {
+    "file": "testing/dcu/test_delete.py",
+    "source": "DCU_DELETE_REPORT_V9_5/test_delete.py",
+    "sanitized": true,
+    "sha256": "0cf1befad0328cdde2dcb9b350702da17c3a51d95aba93a404e60fc185f4d7b3"
+  }
+]

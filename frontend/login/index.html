@@ -1,0 +1,1860 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f6e7d6" />
+  <title>Login — S-Watch</title>
+  <!-- S-Watch auth UI v5.11 SUNSET + FLYING BIRDS + BOTTOM OCEAN + MIXED FLEET + OFFSHORE -->
+  <style>
+    :root{
+      --ink:#15365f;
+      --muted:#71869b;
+      --line:#d7e5f1;
+      --blue:#2d83dc;
+      --blue2:#1f6fc8;
+      --shadow:0 24px 62px rgba(31,74,117,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:#eaf6ff;
+    }
+    button,input{font:inherit}
+
+    .page{
+      position:relative;
+      width:100%;
+      height:100dvh;
+      min-height:0;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      isolation:isolate;
+      background:#eef6fb;
+    }
+
+    /* V5.10: langit sunset ringan berbasis CSS. */
+    .scene-bg{
+      position:absolute;
+      z-index:0;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 33%,rgba(255,216,157,.72) 0%,rgba(255,216,157,.24) 13%,rgba(255,216,157,0) 29%),
+        radial-gradient(circle at 21% 23%,rgba(171,214,246,.28) 0%,rgba(171,214,246,0) 30%),
+        linear-gradient(180deg,#cfe4f8 0%,#e8eff6 28%,#f6e8dc 54%,#fae6cf 70%,#e8f1f7 100%);
+    }
+    .sun-disc{
+      position:absolute;
+      z-index:1;
+      right:12%;
+      top:30%;
+      width:clamp(54px,5.2vw,88px);
+      aspect-ratio:1;
+      border-radius:50%;
+      background:radial-gradient(circle,#fff6cf 0 30%,#ffd991 31% 53%,rgba(255,207,124,.35) 54% 72%,rgba(255,207,124,0) 74%);
+      box-shadow:0 0 55px rgba(255,188,100,.28);
+      animation:sunPulse 8s ease-in-out infinite;
+    }
+    .cloud{
+      position:absolute;
+      z-index:1;
+      height:28px;
+      border-radius:999px;
+      background:rgba(255,255,255,.28);
+      filter:blur(.2px);
+      opacity:.68;
+      will-change:transform;
+    }
+    .cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+    .cloud.c1{top:13%;left:7%;width:126px;animation:cloudDriftA 44s linear infinite}
+    .cloud.c1::before{width:43px;height:43px;left:18px;top:-17px}
+    .cloud.c1::after{width:55px;height:55px;left:57px;top:-25px}
+    .cloud.c2{top:9%;right:17%;width:154px;animation:cloudDriftB 58s linear infinite}
+    .cloud.c2::before{width:54px;height:54px;left:24px;top:-22px}
+    .cloud.c2::after{width:66px;height:66px;left:69px;top:-31px}
+    .cloud.c3{top:23%;left:60%;width:94px;opacity:.44;animation:cloudDriftA 67s linear infinite reverse}
+    .cloud.c3::before{width:34px;height:34px;left:12px;top:-14px}
+    .cloud.c3::after{width:42px;height:42px;left:42px;top:-18px}
+    /* V5.11: burung benar-benar melintas di langit, dengan sayap mengepak.
+       CSS-only supaya tetap ringan. */
+    .bird-flock{
+      position:absolute;
+      z-index:2;
+      width:120px;
+      height:54px;
+      pointer-events:none;
+      opacity:0;
+      will-change:transform,opacity;
+    }
+    .flying-bird{
+      position:absolute;
+      width:22px;
+      height:12px;
+      opacity:.9;
+      transform-origin:center;
+    }
+    .flying-bird::before,.flying-bird::after{
+      content:"";
+      position:absolute;
+      top:4px;
+      width:12px;
+      height:7px;
+      border-top:2px solid #111827;
+      border-radius:70% 70% 0 0;
+      will-change:transform;
+    }
+    .flying-bird::before{
+      right:10px;
+      transform-origin:right center;
+      animation:wingLeft .72s ease-in-out infinite;
+    }
+    .flying-bird::after{
+      left:10px;
+      transform-origin:left center;
+      animation:wingRight .72s ease-in-out infinite;
+    }
+    .bird-flock .flying-bird:nth-child(1){left:0;top:8px;transform:scale(1)}
+    .bird-flock .flying-bird:nth-child(2){left:34px;top:19px;transform:scale(.82)}
+    .bird-flock .flying-bird:nth-child(3){left:66px;top:2px;transform:scale(.68)}
+    .bird-flock .flying-bird:nth-child(4){left:92px;top:25px;transform:scale(.58)}
+
+    .bird-flock.fly-1{left:-150px;top:18%;animation:flyAcrossRight 24s linear infinite -8s}
+    .bird-flock.fly-2{right:-150px;top:29%;animation:flyAcrossLeft 31s linear infinite -22s;transform:scale(.82)}
+    .bird-flock.fly-3{left:-150px;top:10%;animation:flyAcrossRightHigh 38s linear infinite -28s;transform:scale(.66)}
+
+    @keyframes sunPulse{0%,100%{transform:scale(1);opacity:.86}50%{transform:scale(1.045);opacity:1}}
+    @keyframes cloudDriftA{from{transform:translate3d(-22px,0,0)}to{transform:translate3d(48px,0,0)}}
+    @keyframes cloudDriftB{from{transform:translate3d(42px,0,0)}to{transform:translate3d(-40px,0,0)}}
+    @keyframes flyAcrossRight{
+      0%{transform:translate3d(0,8px,0) scale(.9);opacity:0}
+      7%{opacity:.72}
+      30%{transform:translate3d(40vw,-3px,0) scale(.96);opacity:.82}
+      60%{transform:translate3d(82vw,7px,0) scale(1);opacity:.76}
+      93%{opacity:.64}
+      100%{transform:translate3d(calc(100vw + 300px),-4px,0) scale(.94);opacity:0}
+    }
+    @keyframes flyAcrossLeft{
+      0%{transform:translate3d(0,-2px,0) scale(.78);opacity:0}
+      8%{opacity:.62}
+      40%{transform:translate3d(-52vw,8px,0) scale(.84);opacity:.76}
+      72%{transform:translate3d(-92vw,-4px,0) scale(.8);opacity:.66}
+      94%{opacity:.56}
+      100%{transform:translate3d(calc(-100vw - 300px),5px,0) scale(.76);opacity:0}
+    }
+    @keyframes flyAcrossRightHigh{
+      0%{transform:translate3d(0,0,0) scale(.62);opacity:0}
+      8%{opacity:.48}
+      48%{transform:translate3d(64vw,6px,0) scale(.68);opacity:.58}
+      92%{opacity:.44}
+      100%{transform:translate3d(calc(100vw + 300px),-3px,0) scale(.64);opacity:0}
+    }
+    @keyframes wingLeft{0%,100%{transform:rotate(20deg) translateY(0)}50%{transform:rotate(-18deg) translateY(-1px)}}
+    @keyframes wingRight{0%,100%{transform:rotate(-20deg) translateY(0)}50%{transform:rotate(18deg) translateY(-1px)}}
+
+    /* Laut animasi hanya di bawah layar. Ringan: SVG + transform + opacity. */
+    .sea-zone{
+      position:absolute;
+      z-index:1;
+      left:0;
+      right:0;
+      bottom:0;
+      height:29vh;
+      min-height:205px;
+      overflow:hidden;
+      pointer-events:none;
+      background:linear-gradient(180deg,rgba(133,199,239,.08) 0%,rgba(75,154,217,.28) 36%,rgba(38,121,196,.70) 100%);
+    }
+    .sea-zone::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.58;
+      background:
+        linear-gradient(110deg,transparent 28%,rgba(255,255,255,.22) 43%,rgba(255,255,255,.05) 52%,transparent 66%);
+      transform:translate3d(-35%,0,0);
+      animation:seaShimmer 12s ease-in-out infinite;
+      will-change:transform,opacity;
+    }
+    .sea-zone::after{
+      content:"";
+      position:absolute;
+      left:-10%;right:-10%;top:9%;height:55%;
+      opacity:.16;
+      background:repeating-linear-gradient(177deg,rgba(255,255,255,.75) 0 1px,transparent 1px 19px);
+      background-size:210px 52px;
+      animation:surfaceTexture 17s linear infinite;
+      will-change:transform,background-position;
+    }
+    .sea-wave{
+      position:absolute;
+      left:-30%;
+      width:160%;
+      height:135px;
+      overflow:visible;
+      will-change:transform;
+    }
+    .sea-wave path{vector-effect:non-scaling-stroke}
+    .sea-wave.w1{top:10px;opacity:.78;animation:waveLeft 13s linear infinite}
+    .sea-wave.w2{top:48px;opacity:.50;animation:waveRight 18s linear infinite}
+    .sea-wave.w3{top:92px;opacity:.30;animation:waveLeftSlow 24s linear infinite}
+    .sea-ripple{
+      position:absolute;
+      left:-12%;
+      width:124%;
+      height:44px;
+      opacity:.17;
+      will-change:transform;
+      animation:rippleDrift 15s linear infinite;
+    }
+    .sea-ripple.r1{bottom:26%}
+    .sea-ripple.r2{bottom:9%;opacity:.10;animation-duration:22s;animation-direction:reverse}
+
+    @keyframes seaShimmer{
+      0%,100%{transform:translate3d(-35%,0,0);opacity:.34}
+      50%{transform:translate3d(35%,-1px,0);opacity:.62}
+    }
+    @keyframes surfaceTexture{
+      from{transform:translate3d(0,0,0);background-position:0 0}
+      to{transform:translate3d(-28px,1px,0);background-position:210px 0}
+    }
+    @keyframes waveLeft{
+      from{transform:translate3d(0,0,0)}
+      to{transform:translate3d(-9%,4px,0)}
+    }
+    @keyframes waveRight{
+      from{transform:translate3d(-8%,0,0)}
+      to{transform:translate3d(3%,-3px,0)}
+    }
+    @keyframes waveLeftSlow{
+      from{transform:translate3d(2%,0,0)}
+      to{transform:translate3d(-6%,2px,0)}
+    }
+    @keyframes rippleDrift{
+      from{transform:translate3d(0,0,0)}
+      to{transform:translate3d(-105px,0,0)}
+    }
+
+
+    /* V5.9: horizon laut lebih halus + offshore/menara laut. */
+    .sea-top-fade{
+      position:absolute;z-index:1;left:0;right:0;top:0;height:72px;pointer-events:none;
+      background:linear-gradient(180deg,rgba(235,247,255,.98) 0%,rgba(226,242,253,.68) 36%,rgba(206,232,249,.18) 76%,rgba(206,232,249,0) 100%);
+    }
+    .offshore-scene{position:absolute;z-index:3;left:0;right:0;top:8px;height:118px;pointer-events:none}
+    .offshore-unit{position:absolute;bottom:0;opacity:.72;filter:drop-shadow(0 5px 5px rgba(16,61,98,.08))}
+    .offshore-unit svg{display:block;width:100%;height:auto;overflow:visible}
+    .platform-a{left:5.5%;width:clamp(105px,8.5vw,150px)}
+    .rig-b{right:18%;width:clamp(92px,7.4vw,132px);opacity:.64}
+    .beacon-c{right:6%;width:clamp(38px,3.2vw,54px);opacity:.68}
+    .offshore-light{animation:offshoreBlink 2.3s ease-in-out infinite;transform-origin:center}
+    .rig-b .offshore-light{animation-delay:-.9s}
+    .beacon-c .offshore-light{animation-duration:1.7s}
+    @keyframes offshoreBlink{0%,100%{opacity:1;filter:drop-shadow(0 0 2px rgba(255,198,84,.55))}50%{opacity:.3;filter:none}}
+
+
+    /* V5.9: armada kapal campuran di laut bawah.
+       Semua kapal inline SVG: ringan, tidak ada GIF/video/WebGL. */
+    .fleet{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+    .ship-track{
+      position:absolute;
+      width:var(--ship-w,140px);
+      opacity:var(--ship-o,.92);
+      will-change:transform;
+      filter:drop-shadow(0 7px 7px rgba(18,65,105,.11));
+    }
+    .ship-track.to-right{left:-26vw;animation:sailRight var(--sail,34s) linear infinite var(--delay,0s)}
+    .ship-track.to-left{right:-26vw;animation:sailLeft var(--sail,34s) linear infinite var(--delay,0s)}
+    .ship-bob{position:relative;width:100%;animation:shipBob var(--bob,5s) ease-in-out infinite var(--bob-delay,0s);transform-origin:50% 78%}
+    .ship-bob svg{display:block;width:100%;height:auto;overflow:visible}
+    .ship-wake{position:absolute;z-index:-1;top:70%;width:78%;height:10px;border-radius:999px;opacity:.28;filter:blur(.4px);background:linear-gradient(90deg,transparent,rgba(255,255,255,.92),rgba(255,255,255,.22),transparent);animation:wakePulse 2.8s ease-in-out infinite}
+    .to-right .ship-wake{left:-49%}
+    .to-left .ship-wake{right:-49%;transform:scaleX(-1)}
+
+    /* Jalur armada: beda ukuran, kedalaman, arah, dan kecepatan. */
+    .vessel-1{--ship-w:clamp(88px,7vw,126px);--sail:24s;--bob:4.1s;--delay:-6s;bottom:65%;--ship-o:.78}
+    .vessel-2{--ship-w:clamp(148px,13vw,225px);--sail:43s;--bob:6.4s;--delay:-24s;bottom:51%;--ship-o:.86}
+    .vessel-3{--ship-w:clamp(136px,12vw,212px);--sail:38s;--bob:5.8s;--delay:-9s;bottom:37%;--ship-o:.94}
+    .vessel-4{--ship-w:clamp(82px,6.4vw,118px);--sail:20s;--bob:3.8s;--delay:-14s;bottom:25%;--ship-o:.9}
+    .vessel-5{--ship-w:clamp(120px,10vw,178px);--sail:31s;--bob:5.1s;--delay:-3s;bottom:12%;--ship-o:.96}
+    .vessel-6{--ship-w:clamp(100px,8vw,145px);--sail:27s;--bob:4.6s;--delay:-20s;bottom:46%;--ship-o:.72}
+
+    @keyframes sailRight{from{transform:translate3d(0,0,0)}to{transform:translate3d(152vw,-2px,0)}}
+    @keyframes sailLeft{from{transform:translate3d(0,0,0)}to{transform:translate3d(-152vw,2px,0)}}
+    @keyframes shipBob{0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}50%{transform:translate3d(0,-4px,0) rotate(.45deg)}}
+    @keyframes wakePulse{0%,100%{opacity:.13;scale:.86 1}50%{opacity:.32;scale:1.08 1}}
+
+    .card{
+      position:relative;
+      z-index:8;
+      width:min(470px,calc(100vw - 28px));
+      max-height:calc(100dvh - 32px);
+      overflow:auto;
+      scrollbar-width:none;
+      background:rgba(255,255,255,.965);
+      border:1px solid rgba(255,255,255,.9);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(9px);
+      -webkit-backdrop-filter:blur(9px);
+    }
+    .card::-webkit-scrollbar{display:none}
+    .card-inner{padding:30px 32px 28px}
+    .header{text-align:center;margin-bottom:20px}
+    .header h1{margin:0;font-size:clamp(30px,4vw,39px);line-height:1.06;letter-spacing:-.035em;color:#17385f}
+    .header p{margin:10px auto 0;max-width:330px;font-size:14px;line-height:1.52;color:var(--muted)}
+
+    .step-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 23px}
+    .step-nav .item{position:relative;text-align:center;color:#93a5b6;font-size:11px;font-weight:750;padding-top:20px}
+    .step-nav .item::before{content:"";position:absolute;top:5px;left:50%;width:9px;height:9px;border-radius:50%;background:#ceddea;transform:translateX(-50%);z-index:2}
+    .step-nav .item::after{content:"";position:absolute;top:9px;left:-50%;width:100%;height:2px;background:#dce8f1}
+    .step-nav .item:first-child::after{display:none}
+    .step-nav .item.on{color:#205c91}
+    .step-nav .item.on::before{width:15px;height:15px;top:2px;background:linear-gradient(135deg,#3e91e9,#1b6eca);box-shadow:0 0 0 4px #e7f2fd}
+    .step-nav .item.done::before{background:#44a86b;box-shadow:0 0 0 4px #e9f7ef}
+
+    .screen{display:none;animation:enter .25s ease both}.screen.active{display:block}
+    @keyframes enter{from{opacity:0;transform:translate3d(0,7px,0)}to{opacity:1;transform:none}}
+    .screen h2{margin:0 0 5px;font-size:20px}.screen .subtext{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.5}
+    label{display:block;margin:14px 0 7px;font-size:13px;font-weight:760;color:#1a3c63}
+    input{width:100%;height:52px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:0 15px;outline:none;color:#213d5a;font-size:14px;transition:.18s}
+    input:focus{border-color:#83b9e7;box-shadow:0 0 0 4px rgba(29,125,214,.09)}
+    .status{margin:13px 0 15px;min-height:38px;padding:10px 12px;border-radius:11px;background:#f4f9fd;color:#6d8295;border:1px solid #e3eef6;font-size:12px;line-height:1.4}
+    .status.err{color:#9b3131;background:#fff2f2;border-color:#f5d3d3}.status.ok{color:#207343;background:#effbf4;border-color:#cfeddc}.status.warn{color:#8a5c18;background:#fff8ec;border-color:#f2e1bd}
+    .btn{width:100%;height:52px;border:0;border-radius:13px;color:#fff;background:linear-gradient(90deg,#3f8fe5,#2a6fc8);box-shadow:0 12px 22px rgba(23,119,213,.17);font-size:15px;font-weight:820;cursor:pointer;transition:.15s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 14px 25px rgba(23,119,213,.22)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .auth-back{display:block;width:100%;border:0;background:none;margin:12px 0 0;color:#316fae;font-size:13px;font-weight:700;cursor:pointer;padding:9px}
+    .link{display:block;margin-top:18px;text-align:center;color:#6b7e90;text-decoration:none;font-size:13px}.link strong{color:#166fc8}
+
+    .camera{position:relative;overflow:hidden;aspect-ratio:4/3;margin-top:13px;border-radius:18px;background:linear-gradient(180deg,#e9f5ff,#dcefff);border:1px solid #d1e5f4}
+    .camera video{display:block;width:100%;height:100%;object-fit:cover;transform:none!important;-webkit-transform:none!important}
+    .ring{position:absolute;left:50%;top:48%;width:54%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px solid rgba(239,68,68,.78);box-shadow:0 0 0 999px rgba(5,35,61,.08);pointer-events:none;transition:.2s;animation:scanPulse 2.3s ease-in-out infinite}
+    .ring.ok{border-color:#48b66c}.ring.warn{border-color:#e3a332}
+    @keyframes scanPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.025)}}
+    .cam-msg{position:absolute;left:14px;right:14px;bottom:14px;min-height:42px;display:grid;place-items:center;padding:8px 11px;text-align:center;color:#fff;font-size:12px;font-weight:780;border-radius:11px;background:rgba(147,94,25,.82);backdrop-filter:blur(5px)}
+    .cam-msg.ok{background:rgba(29,122,65,.84)}.cam-msg.err{background:rgba(172,53,53,.84)}
+    .swatch-p6-runtime-error{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#fff1f1;color:#9e3131;font-size:12px;border:1px solid #f3cccc}
+
+    @media(max-width:720px){
+      .sea-zone{height:29vh;min-height:175px}
+      .card-inner{padding:24px 20px 23px}.card{border-radius:22px}.header h1{font-size:31px}
+    }
+    @media(max-height:760px){
+      .card-inner{padding-top:21px;padding-bottom:20px}.header{margin-bottom:15px}.header h1{font-size:30px}.header p{margin-top:6px}.step-nav{margin-bottom:17px}.status{margin-top:10px;margin-bottom:11px}.link{margin-top:13px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .sun-disc,.cloud,.bird-flock,.flying-bird::before,.flying-bird::after,.sea-zone::before,.sea-zone::after,.sea-wave,.sea-ripple,.ship-track,.ship-bob,.ship-wake,.offshore-light,.screen,.ring{animation:none!important}
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <div class="scene-bg" aria-hidden="true">
+    <div class="sun-disc"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <!-- Rombongan burung terbang melintas. -->
+    <div class="bird-flock fly-1">
+      <span class="flying-bird"></span><span class="flying-bird"></span><span class="flying-bird"></span><span class="flying-bird"></span>
+    </div>
+    <div class="bird-flock fly-2">
+      <span class="flying-bird"></span><span class="flying-bird"></span><span class="flying-bird"></span>
+    </div>
+    <div class="bird-flock fly-3">
+      <span class="flying-bird"></span><span class="flying-bird"></span><span class="flying-bird"></span>
+    </div>
+  </div>
+
+  <div class="sea-zone" aria-hidden="true">
+    <div class="sea-top-fade"></div>
+
+    <!-- Offshore platform, jack-up rig, dan menara suar. Semua SVG ringan. -->
+    <div class="offshore-scene">
+      <div class="offshore-unit platform-a">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <g fill="none" stroke="#527392" stroke-width="5" stroke-linecap="round">
+            <path d="M54 68 L42 124 M90 68 L82 124 M132 68 L140 124 M166 68 L178 124"/>
+            <path d="M38 68 H184" stroke-width="10"/>
+            <path d="M70 51 H154" stroke-width="9"/>
+            <path d="M105 50 V18 M105 22 L132 38" stroke-width="5"/>
+          </g>
+          <rect x="62" y="37" width="42" height="14" rx="2" fill="#eaf2f7"/>
+          <rect x="115" y="34" width="30" height="17" rx="2" fill="#dbe8f1"/>
+          <rect x="75" y="72" width="9" height="17" rx="2" fill="#d18a3d"/>
+          <rect x="143" y="72" width="9" height="18" rx="2" fill="#cf7154"/>
+          <circle class="offshore-light" cx="132" cy="38" r="4" fill="#ffd36a"/>
+          <path d="M24 124 C64 117 88 129 118 123 C149 117 173 128 202 122" stroke="rgba(255,255,255,.7)" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="offshore-unit rig-b">
+        <svg viewBox="0 0 190 140" aria-hidden="true">
+          <g fill="none" stroke="#5c7895" stroke-width="5" stroke-linecap="round">
+            <path d="M48 76 L35 136 M92 76 L90 136 M136 76 L151 136"/>
+            <path d="M30 76 H154" stroke-width="10"/>
+            <path d="M79 76 L94 18 L109 76"/>
+            <path d="M94 20 V8" stroke-width="4"/>
+            <path d="M119 38 H149" stroke-width="4"/>
+          </g>
+          <rect x="43" y="57" width="35" height="18" rx="2" fill="#e8f0f5"/>
+          <rect x="116" y="55" width="25" height="20" rx="2" fill="#dbe8f1"/>
+          <circle class="offshore-light" cx="94" cy="8" r="4" fill="#ffbd62"/>
+        </svg>
+      </div>
+
+      <div class="offshore-unit beacon-c">
+        <svg viewBox="0 0 70 150" aria-hidden="true">
+          <path d="M29 140 L34 51 H40 L46 140 Z" fill="#5c7896"/>
+          <rect x="22" y="42" width="31" height="15" rx="4" fill="#edf5fa" stroke="#587592" stroke-width="3"/>
+          <path d="M27 42 L35 28 L48 42" fill="#dce8f0" stroke="#587592" stroke-width="3"/>
+          <rect x="34" y="20" width="7" height="10" rx="2" fill="#5b7692"/>
+          <circle class="offshore-light" cx="38" cy="17" r="5" fill="#ff9a62"/>
+          <path d="M14 141 H57" stroke="#55718f" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <svg class="sea-wave w1" viewBox="0 0 1800 140" preserveAspectRatio="none">
+      <path d="M0 76 C150 38 300 38 450 76 C600 114 750 114 900 76 C1050 38 1200 38 1350 76 C1500 114 1650 114 1800 76 L1800 140 L0 140 Z" fill="rgba(120,194,239,.58)"/>
+    </svg>
+    <svg class="sea-wave w2" viewBox="0 0 1800 140" preserveAspectRatio="none">
+      <path d="M0 70 C145 104 305 104 450 70 C595 36 755 36 900 70 C1045 104 1205 104 1350 70 C1495 36 1655 36 1800 70 L1800 140 L0 140 Z" fill="rgba(76,158,217,.52)"/>
+    </svg>
+    <svg class="sea-wave w3" viewBox="0 0 1800 140" preserveAspectRatio="none">
+      <path d="M0 78 C170 50 290 50 450 78 C610 106 740 106 900 78 C1060 50 1190 50 1350 78 C1510 106 1640 106 1800 78 L1800 140 L0 140 Z" fill="rgba(35,120,194,.48)"/>
+    </svg>
+
+
+    <!-- Armada ringan: tugboat, cargo, tanker, patrol, supply, crew boat. -->
+    <div class="fleet">
+      <!-- 1. Tugboat -->
+      <div class="ship-track vessel-1 to-right">
+        <div class="ship-wake"></div>
+        <div class="ship-bob">
+          <svg viewBox="0 0 260 110" aria-hidden="true">
+            <path d="M27 71 H225 L205 94 H58 Q42 94 34 84 Z" fill="#164a73"/>
+            <path d="M39 71 H221 L214 79 H35 Z" fill="#d65045"/>
+            <rect x="92" y="38" width="75" height="33" rx="3" fill="#f7fbff"/>
+            <rect x="113" y="24" width="41" height="18" rx="2" fill="#f7fbff"/>
+            <rect x="120" y="29" width="9" height="7" rx="1" fill="#79bde8"/>
+            <rect x="134" y="29" width="9" height="7" rx="1" fill="#79bde8"/>
+            <rect x="131" y="12" width="4" height="14" rx="2" fill="#183d5d"/>
+            <path d="M135 13 l15 5 -15 5z" fill="#e6554f"/>
+            <circle cx="75" cy="84" r="7" fill="#102f49" opacity=".8"/>
+            <circle cx="188" cy="84" r="7" fill="#102f49" opacity=".8"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 2. Container / cargo ship -->
+      <div class="ship-track vessel-2 to-left">
+        <div class="ship-wake"></div>
+        <div class="ship-bob">
+          <svg viewBox="0 0 360 125" aria-hidden="true">
+            <g transform="translate(360 0) scale(-1 1)">
+              <path d="M22 78 H331 L302 104 H61 Q39 103 29 92 Z" fill="#174f78"/>
+              <path d="M35 77 H327 L318 85 H31 Z" fill="#c74f45"/>
+              <rect x="250" y="37" width="48" height="40" rx="3" fill="#f7fbff"/>
+              <rect x="264" y="25" width="25" height="15" rx="2" fill="#f7fbff"/>
+              <rect x="260" y="45" width="9" height="8" rx="1" fill="#7db9df"/>
+              <rect x="274" y="45" width="9" height="8" rx="1" fill="#7db9df"/>
+              <rect x="288" y="45" width="7" height="8" rx="1" fill="#7db9df"/>
+              <g>
+                <rect x="65" y="57" width="36" height="20" rx="2" fill="#2e77b9"/>
+                <rect x="104" y="57" width="36" height="20" rx="2" fill="#df5b4f"/>
+                <rect x="143" y="57" width="36" height="20" rx="2" fill="#e6a33a"/>
+                <rect x="182" y="57" width="36" height="20" rx="2" fill="#3f996e"/>
+                <rect x="84" y="35" width="36" height="20" rx="2" fill="#df5b4f"/>
+                <rect x="123" y="35" width="36" height="20" rx="2" fill="#2e77b9"/>
+                <rect x="162" y="35" width="36" height="20" rx="2" fill="#3f996e"/>
+              </g>
+              <rect x="273" y="13" width="4" height="14" rx="2" fill="#29475e"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3. Tanker -->
+      <div class="ship-track vessel-3 to-right">
+        <div class="ship-wake"></div>
+        <div class="ship-bob">
+          <svg viewBox="0 0 350 120" aria-hidden="true">
+            <path d="M18 76 H330 L303 102 H51 Q35 102 25 91 Z" fill="#133f64"/>
+            <path d="M31 75 H326 L320 83 H27 Z" fill="#c85044"/>
+            <rect x="266" y="39" width="43" height="36" rx="3" fill="#f7fbff"/>
+            <rect x="280" y="27" width="24" height="15" rx="2" fill="#f7fbff"/>
+            <rect x="276" y="47" width="9" height="7" rx="1" fill="#78b9e0"/>
+            <rect x="290" y="47" width="9" height="7" rx="1" fill="#78b9e0"/>
+            <g fill="#dae6ee" stroke="#b6cad7" stroke-width="1">
+              <ellipse cx="78" cy="62" rx="25" ry="12"/>
+              <ellipse cx="133" cy="62" rx="25" ry="12"/>
+              <ellipse cx="188" cy="62" rx="25" ry="12"/>
+            </g>
+            <path d="M60 48 H210" stroke="#54748c" stroke-width="3"/>
+            <path d="M74 48 V37 M132 48 V37 M190 48 V37" stroke="#54748c" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4. Patrol / fast boat -->
+      <div class="ship-track vessel-4 to-left">
+        <div class="ship-wake"></div>
+        <div class="ship-bob">
+          <svg viewBox="0 0 250 100" aria-hidden="true">
+            <g transform="translate(250 0) scale(-1 1)">
+              <path d="M22 65 H224 L197 84 H58 Q39 83 29 75 Z" fill="#f7fbff"/>
+              <path d="M32 65 H221 L212 72 H29 Z" fill="#174d79"/>
+              <path d="M101 43 H163 L184 65 H78 Z" fill="#eaf4fa"/>
+              <path d="M111 47 H145 L159 61 H95 Z" fill="#72b3dc"/>
+              <rect x="128" y="27" width="3" height="18" rx="2" fill="#29485e"/>
+              <path d="M131 29 l12 4 -12 4z" fill="#df554b"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 5. Offshore supply vessel -->
+      <div class="ship-track vessel-5 to-right">
+        <div class="ship-wake"></div>
+        <div class="ship-bob">
+          <svg viewBox="0 0 310 115" aria-hidden="true">
+            <path d="M20 74 H286 L265 98 H53 Q36 98 27 88 Z" fill="#1d5278"/>
+            <path d="M31 74 H282 L276 81 H28 Z" fill="#d95c4f"/>
+            <rect x="206" y="38" width="48" height="36" rx="3" fill="#f7fbff"/>
+            <rect x="220" y="25" width="27" height="15" rx="2" fill="#f7fbff"/>
+            <rect x="214" y="46" width="9" height="8" rx="1" fill="#77b8df"/>
+            <rect x="228" y="46" width="9" height="8" rx="1" fill="#77b8df"/>
+            <rect x="70" y="57" width="32" height="17" rx="2" fill="#3b789d"/>
+            <rect x="107" y="57" width="32" height="17" rx="2" fill="#e2a345"/>
+            <path d="M165 28 V72 M165 31 L195 49" stroke="#38556b" stroke-width="4" fill="none"/>
+            <circle cx="165" cy="27" r="4" fill="#38556b"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 6. Crew / utility boat -->
+      <div class="ship-track vessel-6 to-left">
+        <div class="ship-wake"></div>
+        <div class="ship-bob">
+          <svg viewBox="0 0 265 105" aria-hidden="true">
+            <g transform="translate(265 0) scale(-1 1)">
+              <path d="M22 68 H239 L216 89 H52 Q36 88 28 79 Z" fill="#20567e"/>
+              <path d="M31 68 H236 L228 75 H28 Z" fill="#ec8a32"/>
+              <path d="M92 44 H171 L193 68 H73 Z" fill="#f6fbff"/>
+              <rect x="101" y="49" width="17" height="10" rx="2" fill="#74b6df"/>
+              <rect x="123" y="49" width="17" height="10" rx="2" fill="#74b6df"/>
+              <rect x="145" y="49" width="17" height="10" rx="2" fill="#74b6df"/>
+              <rect x="131" y="28" width="3" height="17" rx="2" fill="#29485e"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <svg class="sea-ripple r1" viewBox="0 0 1800 44" preserveAspectRatio="none">
+      <path d="M0 24 C190 12 370 35 555 22 S920 13 1110 25 S1480 34 1800 20" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2"/>
+    </svg>
+    <svg class="sea-ripple r2" viewBox="0 0 1800 44" preserveAspectRatio="none">
+      <path d="M0 22 C160 9 380 36 565 21 S910 13 1140 25 S1480 33 1800 18" fill="none" stroke="rgba(255,255,255,.90)" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <section class="card" aria-label="Login tiga tahap">
+    <div class="card-inner">
+      <header class="header">
+        <h1>Selamat Datang</h1>
+        <p>Masuk untuk melanjutkan ke sistem monitoring operasional.</p>
+      </header>
+
+      <div class="step-nav" aria-label="Tahapan login">
+        <div class="item on" id="nav1">Login</div>
+        <div class="item" id="nav2">Identitas</div>
+        <div class="item" id="nav3">Face ID</div>
+      </div>
+
+      <section class="screen active" id="step1">
+        <h2>Masuk</h2>
+        <p class="subtext">Masukkan username dan password untuk melanjutkan.</p>
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="Masukkan username" />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" />
+        <div class="status" id="status1">Masukkan username dan password.</div>
+        <button class="btn" id="btnStep1" type="button">Masuk</button>
+        <a class="link" href="/register/">Belum aktivasi? <strong>Daftar / Aktivasi Akun</strong></a>
+      </section>
+
+      <section class="screen" id="step2">
+        <h2>Verifikasi Identitas</h2>
+        <p class="subtext">Masukkan nama lengkap dan email yang terdaftar.</p>
+        <label for="full_name">Nama Lengkap</label>
+        <input id="full_name" autocomplete="name" placeholder="Masukkan nama lengkap" />
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="Masukkan email" />
+        <div class="status" id="status2">Masukkan nama dan email yang terdaftar.</div>
+        <p id="swatchLoginRegisterHelp" class="subtext" hidden>
+          Belum selesai aktivasi atau identitas tidak cocok?
+          <a href="/register/">Daftar / Aktivasi Akun</a>
+        </p>
+        <button class="btn" id="btnStep2" type="button">Lanjut Verifikasi</button><button class="auth-back" id="backToLogin" type="button">Kembali ke Login</button>
+      </section>
+
+      <section class="screen" id="step3">
+        <h2>Verifikasi Face ID</h2>
+        <p class="subtext">Ikuti instruksi gerakan wajah sampai proses selesai.</p>
+        <div class="camera">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="ring" id="ring"></div>
+          <div class="cam-msg" id="faceMsg">Posisikan wajah di tengah kamera</div>
+        </div>
+        <div class="status" id="status3">Ikuti instruksi di dalam kamera.</div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script id="swatchP6OldUiCleanRuntime">
+(function () {
+  "use strict";
+
+  const byId = function () {
+    for (const id of arguments) {
+      const element = document.getElementById(id);
+
+      if (element) {
+        return element;
+      }
+    }
+
+    return null;
+  };
+
+  const state = {
+    username: "",
+    password: "",
+    fullName: "",
+    email: "",
+    requiresFaceId: true,
+    stream: null,
+    landmarker: null,
+    animationId: 0,
+    phaseIndex: 0,
+    holdSince: 0,
+    lastVideoTime: -1,
+    submitting: false
+  };
+
+  const phases = [
+    {
+      key: "center1",
+      label: "Posisikan wajah di tengah"
+    },
+    {
+      key: "left",
+      label: "Hadapkan wajah sedikit ke kiri"
+    },
+    {
+      key: "right",
+      label: "Hadapkan wajah sedikit ke kanan"
+    },
+    {
+      key: "center2",
+      label: "Kembali menghadap tengah"
+    },
+    {
+      key: "blink",
+      label: "Kedipkan kedua mata"
+    }
+  ];
+
+  const step1Button = byId(
+    "btnStep1",
+    "checkCredentials",
+    "next1"
+  );
+
+  const step2Button = byId(
+    "btnStep2",
+    "startFaceId",
+    "next2"
+  );
+
+  const usernameInput = byId("username");
+  const passwordInput = byId("password");
+
+  const fullNameInput = byId(
+    "full_name",
+    "fullName"
+  );
+
+  const emailInput = byId("email");
+
+  const video = byId(
+    "video",
+    "faceVideo"
+  );
+
+  const faceMessage = byId(
+    "faceMsg",
+    "cameraMessage"
+  );
+
+  const faceRing = byId(
+    "ring",
+    "faceRing"
+  );
+
+  const status1 = byId("status1", "st1");
+  const status2 = byId("status2", "st2");
+  const status3 = byId("status3", "st3");
+
+  function fatal(message) {
+    console.error("[P6 LOGIN]", message);
+
+    const box = document.createElement("div");
+
+    box.className = "swatch-p6-runtime-error";
+    box.textContent = message;
+
+    const target = (
+      document.querySelector(".card")
+      || document.querySelector("main")
+      || document.body
+    );
+
+    target.prepend(box);
+  }
+
+  function requiredElementsAvailable() {
+    const missing = [];
+
+    const required = [
+      ["username", usernameInput],
+      ["password", passwordInput],
+      ["button tahap 1", step1Button],
+      ["nama lengkap", fullNameInput],
+      ["email", emailInput],
+      ["button tahap 2", step2Button],
+      ["video kamera", video],
+      ["pesan kamera", faceMessage]
+    ];
+
+    required.forEach(function (item) {
+      if (!item[1]) {
+        missing.push(item[0]);
+      }
+    });
+
+    if (missing.length) {
+      fatal(
+        "Struktur UI lama tidak lengkap: "
+        + missing.join(", ")
+      );
+
+      return false;
+    }
+
+    return true;
+  }
+
+  function showStep(number) {
+    const steps = document.querySelectorAll(
+      ".screen, .step"
+    );
+
+    steps.forEach(function (element) {
+      element.classList.remove("active");
+
+      if (element.hasAttribute("hidden")) {
+        element.hidden = true;
+      }
+    });
+
+    const target = byId("step" + number);
+
+    if (!target) {
+      fatal("Tahap login " + number + " tidak ditemukan.");
+      return;
+    }
+
+    target.classList.add("active");
+    target.hidden = false;
+
+    for (let i = 1; i <= 3; i += 1) {
+      const nav = document.getElementById("nav" + i);
+      if (!nav) continue;
+      nav.classList.remove("on", "done");
+      if (i < number) nav.classList.add("done");
+      if (i === number) nav.classList.add("on");
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  function setStatus(element, message, type) {
+    if (!element) {
+      return;
+    }
+
+    element.textContent = message;
+    element.className = (
+      "status"
+      + (type ? " " + type : "")
+    );
+  }
+
+  function setFace(message, type) {
+    if (faceMessage) {
+      faceMessage.textContent = message;
+
+      faceMessage.className = (
+        "cam-msg"
+        + (type ? " " + type : "")
+      );
+    }
+
+    if (faceRing) {
+      faceRing.className = (
+        "ring"
+        + (type ? " " + type : "")
+      );
+    }
+  }
+
+  function setBusy(button, busy, busyText) {
+    if (!button) {
+      return;
+    }
+
+    if (!button.dataset.originalText) {
+      button.dataset.originalText =
+        button.textContent.trim();
+    }
+
+    button.disabled = busy;
+
+    button.textContent = busy
+      ? busyText
+      : button.dataset.originalText;
+  }
+
+  async function postJson(url, payload) {
+    const controller = new AbortController();
+
+    const timeout = setTimeout(function () {
+      controller.abort();
+    }, 20000);
+
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload || {})
+      });
+
+      let data = {};
+
+      try {
+        data = await response.json();
+      } catch (_) {
+        data = {};
+      }
+
+      if (!response.ok || data.ok === false) {
+        throw new Error(
+          data.error
+          || data.detail
+          || data.message
+          || "Request gagal (HTTP "
+          + response.status
+          + ")"
+        );
+      }
+
+      return data;
+
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+      value
+    );
+  }
+
+  function stopCamera() {
+    if (state.animationId) {
+      cancelAnimationFrame(state.animationId);
+      state.animationId = 0;
+    }
+
+    if (state.stream) {
+      state.stream
+        .getTracks()
+        .forEach(function (track) {
+          track.stop();
+        });
+
+      state.stream = null;
+    }
+
+    if (video) {
+      video.srcObject = null;
+    }
+  }
+
+  async function loadLandmarker() {
+    if (state.landmarker) {
+      return state.landmarker;
+    }
+
+    setStatus(
+      status3,
+      "Memuat mesin Face ID...",
+      "warn"
+    );
+
+    const visionModule = await import(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"
+    );
+
+    const vision = await visionModule
+      .FilesetResolver
+      .forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      );
+
+    const options = {
+      baseOptions: {
+        modelAssetPath:
+          "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+        delegate: "GPU"
+      },
+      outputFaceBlendshapes: true,
+      outputFacialTransformationMatrixes: true,
+      runningMode: "VIDEO",
+      numFaces: 1
+    };
+
+    try {
+      state.landmarker =
+        await visionModule.FaceLandmarker
+          .createFromOptions(
+            vision,
+            options
+          );
+
+    } catch (gpuError) {
+      console.warn(
+        "[P6 LOGIN] GPU gagal, memakai CPU.",
+        gpuError
+      );
+
+      options.baseOptions.delegate = "CPU";
+
+      state.landmarker =
+        await visionModule.FaceLandmarker
+          .createFromOptions(
+            vision,
+            options
+          );
+    }
+
+    return state.landmarker;
+  }
+
+  function metrics(landmarks, result) {
+    const xs = landmarks.map(function (point) {
+      return point.x;
+    });
+
+    const ys = landmarks.map(function (point) {
+      return point.y;
+    });
+
+    const minX = Math.min.apply(null, xs);
+    const maxX = Math.max.apply(null, xs);
+    const minY = Math.min.apply(null, ys);
+    const maxY = Math.max.apply(null, ys);
+
+    const cheekA = landmarks[234];
+    const cheekB = landmarks[454];
+    const nose = landmarks[1];
+
+    const cheekWidth = Math.max(
+      Math.abs(cheekB.x - cheekA.x),
+      0.001
+    );
+
+    const cheekCenter = (
+      cheekA.x + cheekB.x
+    ) / 2;
+
+    const categories = (
+      result.faceBlendshapes
+      && result.faceBlendshapes[0]
+      && result.faceBlendshapes[0].categories
+    ) || [];
+
+    function score(name) {
+      const found = categories.find(
+        function (item) {
+          return item.categoryName === name;
+        }
+      );
+
+      return found ? found.score : 0;
+    }
+
+    return {
+      width: maxX - minX,
+      height: maxY - minY,
+      centerX: (minX + maxX) / 2,
+      centerY: (minY + maxY) / 2,
+      yaw: (
+        nose.x - cheekCenter
+      ) / cheekWidth,
+      blinkLeft: score("eyeBlinkLeft"),
+      blinkRight: score("eyeBlinkRight")
+    };
+  }
+
+  function phaseValid(value) {
+    const phase = phases[state.phaseIndex].key;
+
+    const sizeOkay = (
+      value.width > 0.21
+      && value.width < 0.76
+      && value.height > 0.29
+      && value.height < 0.90
+    );
+
+    const positionOkay = (
+      Math.abs(value.centerX - 0.5) < 0.18
+      && Math.abs(value.centerY - 0.48) < 0.21
+    );
+
+    const centered = (
+      sizeOkay
+      && positionOkay
+      && Math.abs(value.yaw) < 0.065
+    );
+
+    /*
+     * Preview mirror.
+     * Koordinat MediaPipe tetap mengikuti frame asli.
+     */
+    const left = (
+      sizeOkay
+      && positionOkay
+      && value.yaw > 0.10
+    );
+
+    const right = (
+      sizeOkay
+      && positionOkay
+      && value.yaw < -0.10
+    );
+
+    if (phase === "center1") {
+      return centered;
+    }
+
+    if (phase === "left") {
+      return left;
+    }
+
+    if (phase === "right") {
+      return right;
+    }
+
+    if (phase === "center2") {
+      return centered;
+    }
+
+    if (phase === "blink") {
+      return (
+        centered
+        && value.blinkLeft > 0.40
+        && value.blinkRight > 0.40
+      );
+    }
+
+    return false;
+  }
+
+  function captureFace() {
+    const canvas = document.createElement("canvas");
+
+    canvas.width = video.videoWidth || 960;
+    canvas.height = video.videoHeight || 720;
+
+    canvas
+      .getContext("2d", {
+        alpha: false
+      })
+      .drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+    /*
+     * Canvas tidak mirror.
+     * Mirror hanya tampilan preview.
+     */
+    return canvas.toDataURL(
+      "image/jpeg",
+      0.88
+    );
+  }
+
+  async function finishLoginWithoutFaceId() {
+    if (state.submitting) {
+      return;
+    }
+
+    state.submitting = true;
+
+    setBusy(
+      step2Button,
+      true,
+      "Memverifikasi..."
+    );
+
+    setStatus(
+      status2,
+      "Memverifikasi data tanpa Face ID...",
+      "warn"
+    );
+
+    try {
+      const result = await postJson(
+        "/api/register/login-face-verify/",
+        {
+          username: state.username,
+          password: state.password,
+          full_name: state.fullName,
+          name: state.fullName,
+          email: state.email,
+          face_image: ""
+        }
+      );
+
+      setStatus(
+        status2,
+        result.message
+        || "Login berhasil. Membuka dashboard...",
+        "ok"
+      );
+
+      const destination = "/app/dashboard";
+
+      window.location.replace(destination);
+
+    } catch (error) {
+      state.submitting = false;
+
+      setStatus(
+        status2,
+        error.message
+        || "Data nama atau email tidak cocok.",
+        "err"
+      );
+
+      setBusy(
+        step2Button,
+        false,
+        ""
+      );
+    }
+  }
+
+  async function finishLogin() {
+    if (state.submitting) {
+      return;
+    }
+
+    state.submitting = true;
+
+    const faceImage = captureFace();
+
+    stopCamera();
+
+    setFace(
+      "Face ID valid",
+      "ok"
+    );
+
+    setStatus(
+      status3,
+      "Memverifikasi Face ID...",
+      "warn"
+    );
+
+    try {
+      const result = await postJson(
+        "/api/register/login-face-verify/",
+        {
+          username: state.username,
+          password: state.password,
+          full_name: state.fullName,
+          name: state.fullName,
+          email: state.email,
+          face_image: faceImage
+        }
+      );
+
+      setStatus(
+        status3,
+        result.message
+        || "Face ID berhasil. Membuka dashboard...",
+        "ok"
+      );
+
+      const destination = "/app/dashboard";
+
+      setTimeout(function () {
+        window.location.replace(destination);
+      }, 500);
+
+    } catch (error) {
+      state.submitting = false;
+
+      setFace(
+        "Face ID belum cocok",
+        "err"
+      );
+
+      setStatus(
+        status3,
+        error.message
+        || "Face ID belum cocok.",
+        "err"
+      );
+    }
+  }
+
+  function advancePhase() {
+    state.phaseIndex += 1;
+    state.holdSince = 0;
+
+    if (state.phaseIndex >= phases.length) {
+      setFace(
+        "Face ID berhasil diverifikasi",
+        "ok"
+      );
+
+      finishLogin();
+      return;
+    }
+
+    setFace(
+      phases[state.phaseIndex].label,
+      "warn"
+    );
+  }
+
+  function detectLoop() {
+    if (
+      !state.stream
+      || !state.landmarker
+      || state.submitting
+    ) {
+      return;
+    }
+
+    if (
+      video.readyState < 2
+      || !video.videoWidth
+    ) {
+      state.animationId =
+        requestAnimationFrame(detectLoop);
+      return;
+    }
+
+    if (video.currentTime === state.lastVideoTime) {
+      state.animationId =
+        requestAnimationFrame(detectLoop);
+      return;
+    }
+
+    state.lastVideoTime = video.currentTime;
+
+    const now = performance.now();
+
+    let result;
+
+    try {
+      result = state.landmarker.detectForVideo(
+        video,
+        now
+      );
+    } catch (_) {
+      state.animationId =
+        requestAnimationFrame(detectLoop);
+      return;
+    }
+
+    const landmarks = (
+      result.faceLandmarks
+      && result.faceLandmarks[0]
+    );
+
+    if (!landmarks) {
+      state.holdSince = 0;
+
+      setFace(
+        "Wajah belum terlihat jelas",
+        "warn"
+      );
+
+      state.animationId =
+        requestAnimationFrame(detectLoop);
+      return;
+    }
+
+    const value = metrics(
+      landmarks,
+      result
+    );
+
+    const valid = phaseValid(value);
+
+    if (valid) {
+      if (!state.holdSince) {
+        state.holdSince = now;
+      }
+
+      const required = (
+        phases[state.phaseIndex].key === "blink"
+          ? 160
+          : 650
+      );
+
+      if (now - state.holdSince >= required) {
+        advancePhase();
+      } else {
+        setFace(
+          phases[state.phaseIndex].label
+          + " — tahan sebentar",
+          "ok"
+        );
+      }
+
+    } else {
+      state.holdSince = 0;
+
+      setFace(
+        phases[state.phaseIndex].label,
+        "warn"
+      );
+    }
+
+    state.animationId =
+      requestAnimationFrame(detectLoop);
+  }
+
+  async function startCamera() {
+    stopCamera();
+
+    state.phaseIndex = 0;
+    state.holdSince = 0;
+    state.lastVideoTime = -1;
+    state.submitting = false;
+
+    setFace(
+      phases[0].label,
+      "warn"
+    );
+
+    try {
+      await loadLandmarker();
+
+      state.stream =
+        await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: "user",
+            width: {
+              ideal: 960
+            },
+            height: {
+              ideal: 720
+            }
+          },
+          audio: false
+        });
+
+      video.srcObject = state.stream;
+
+      await video.play();
+
+      setStatus(
+        status3,
+        "Ikuti instruksi di dalam kamera.",
+        "ok"
+      );
+
+      detectLoop();
+
+    } catch (error) {
+      stopCamera();
+
+      setFace(
+        "Kamera tidak dapat dibuka",
+        "err"
+      );
+
+      setStatus(
+        status3,
+        (
+          "Kamera atau Face ID gagal dimuat: "
+          + (
+            error.message
+            || error.name
+            || "unknown error"
+          )
+        ),
+        "err"
+      );
+    }
+  }
+
+  if (!requiredElementsAvailable()) {
+    return;
+  }
+
+  step1Button.addEventListener(
+    "click",
+    async function () {
+      state.username =
+        usernameInput.value.trim();
+
+      state.password =
+        passwordInput.value;
+
+      if (
+        !state.username
+        || !state.password
+      ) {
+        setStatus(
+          status1,
+          "Username dan password wajib diisi.",
+          "err"
+        );
+        return;
+      }
+
+      setBusy(
+        step1Button,
+        true,
+        "Memeriksa..."
+      );
+
+      setStatus(
+        status1,
+        "Memeriksa username dan password...",
+        "warn"
+      );
+
+      try {
+        const credentialResult = await postJson(
+          "/api/register/login-check-credentials/",
+          {
+            username: state.username,
+            password: state.password
+          }
+        );
+
+        state.requiresFaceId = (
+          credentialResult.requires_face_id !== false
+        );
+
+        setStatus(
+          status1,
+          "Akun valid.",
+          "ok"
+        );
+
+        if (
+          credentialResult.direct_dashboard
+        ) {
+          setStatus(
+            status1,
+            "Login Admin HSSE berhasil. Membuka Dashboard...",
+            "ok"
+          );
+
+          window.location.replace("/app/dashboard");
+
+          return;
+        }
+
+        showStep(2);
+
+      } catch (error) {
+        setStatus(
+          status1,
+          error.message
+          || "Username atau password salah.",
+          "err"
+        );
+
+      } finally {
+        setBusy(
+          step1Button,
+          false,
+          ""
+        );
+      }
+    }
+  );
+
+  step2Button.addEventListener(
+    "click",
+    async function () {
+      state.fullName =
+        fullNameInput.value
+          .trim()
+          .replace(/\s+/g, " ");
+
+      state.email =
+        emailInput.value
+          .trim()
+          .toLowerCase();
+
+      if (state.fullName.length < 3) {
+        setStatus(
+          status2,
+          "Nama lengkap wajib diisi.",
+          "err"
+        );
+        return;
+      }
+
+      if (!validEmail(state.email)) {
+        setStatus(
+          status2,
+          "Alamat email tidak valid.",
+          "err"
+        );
+        return;
+      }
+
+      // SWATCH_LOGIN_3_STEP_IDENTITY_V1
+      // Jangan membuka kamera sebelum server mengonfirmasi identitas.
+      const registrationHelp = document.getElementById(
+        "swatchLoginRegisterHelp"
+      );
+      if (registrationHelp) registrationHelp.hidden = true;
+
+      setBusy(step2Button, true, "Memeriksa...");
+      setStatus(status2, "Mencocokkan identitas terdaftar...", "warn");
+
+      try {
+        const identityResult = await postJson(
+          "/api/register/login-check-identity/",
+          {
+            username: state.username,
+            password: state.password,
+            full_name: state.fullName,
+            email: state.email
+          }
+        );
+
+        state.requiresFaceId = (
+          identityResult.requires_face_id !== false
+        );
+        setStatus(status2, "Identitas cocok dengan data aktivasi.", "ok");
+
+        if (!state.requiresFaceId) {
+          await finishLoginWithoutFaceId();
+          return;
+        }
+
+        showStep(3);
+        await startCamera();
+      } catch (error) {
+        setStatus(
+          status2,
+          error.message || "Identitas tidak cocok. Silakan periksa atau Aktivasi Akun.",
+          "err"
+        );
+        if (registrationHelp) registrationHelp.hidden = false;
+      } finally {
+        setBusy(step2Button, false, "");
+      }
+    }
+  );
+
+  const backButtons = document.querySelectorAll(
+    '[id^="back"], .back'
+  );
+
+  backButtons.forEach(function (button) {
+    button.addEventListener(
+      "click",
+      function (event) {
+        if (
+          button.tagName.toLowerCase() === "a"
+          && button.getAttribute("href")
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        stopCamera();
+        showStep(1);
+      }
+    );
+  });
+
+  window.addEventListener(
+    "beforeunload",
+    stopCamera
+  );
+
+  /*
+   * Bersihkan service worker/cache lama penyebab
+   * halaman blank atau loading.
+   */
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then(function (registrations) {
+          registrations.forEach(
+            function (registration) {
+              registration.unregister();
+            }
+          );
+        });
+    }
+
+    if ("caches" in window) {
+      caches.keys().then(function (keys) {
+        keys.forEach(function (key) {
+          caches.delete(key);
+        });
+      });
+    }
+  } catch (error) {
+    console.warn(
+      "[P6 LOGIN] Cache cleanup dilewati.",
+      error
+    );
+  }
+
+  showStep(1);
+
+  console.info(
+    "[P6 LOGIN] Old UI restored with clean runtime."
+  );
+})();
+
+/* SWATCH_P6_LOGIN_CAMERA_MATCH_REGISTER_RUNTIME_START */
+(function () {
+  "use strict";
+
+  const selector = [
+    "video#faceVideo",
+    "video#video",
+    ".camera video",
+    ".camera-box video",
+    ".camera-wrap video",
+    ".face-camera video"
+  ].join(",");
+
+  function applyToVideo(video) {
+    if (
+      !video
+      || video.tagName !== "VIDEO"
+    ) {
+      return;
+    }
+
+    const transform = (
+      video.style
+        .getPropertyValue("transform")
+        .replace(/\s+/g, "")
+    );
+
+    const priority = (
+      video.style
+        .getPropertyPriority("transform")
+    );
+
+    if (
+      transform !== "scaleX(-1)"
+      || priority !== "important"
+    ) {
+      video.style.setProperty(
+        "transform",
+        "scaleX(-1)",
+        "important"
+      );
+    }
+
+    const webkitTransform = (
+      video.style
+        .getPropertyValue("-webkit-transform")
+        .replace(/\s+/g, "")
+    );
+
+    const webkitPriority = (
+      video.style
+        .getPropertyPriority("-webkit-transform")
+    );
+
+    if (
+      webkitTransform !== "scaleX(-1)"
+      || webkitPriority !== "important"
+    ) {
+      video.style.setProperty(
+        "-webkit-transform",
+        "scaleX(-1)",
+        "important"
+      );
+    }
+
+    video.setAttribute(
+      "data-p6-camera-orientation",
+      "match-register"
+    );
+  }
+
+  function apply(root) {
+    if (!root) {
+      return;
+    }
+
+    if (
+      root.tagName === "VIDEO"
+      && root.matches(selector)
+    ) {
+      applyToVideo(root);
+    }
+
+    if (root.querySelectorAll) {
+      root
+        .querySelectorAll(selector)
+        .forEach(applyToVideo);
+    }
+  }
+
+  function boot() {
+    apply(document);
+
+    document
+      .querySelectorAll(selector)
+      .forEach(function (video) {
+        [
+          "loadedmetadata",
+          "loadeddata",
+          "play",
+          "playing"
+        ].forEach(function (eventName) {
+          video.addEventListener(
+            eventName,
+            function () {
+              applyToVideo(video);
+            }
+          );
+        });
+      });
+
+    const observer = new MutationObserver(
+      function (mutations) {
+        mutations.forEach(function (mutation) {
+          if (
+            mutation.type === "attributes"
+            && mutation.target.tagName === "VIDEO"
+          ) {
+            applyToVideo(
+              mutation.target
+            );
+          }
+
+          mutation.addedNodes.forEach(
+            function (node) {
+              if (node.nodeType === 1) {
+                apply(node);
+              }
+            }
+          );
+        });
+      }
+    );
+
+    observer.observe(
+      document.documentElement,
+      {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: [
+          "style"
+        ]
+      }
+    );
+
+    window.__swatchP6LoginCameraObserver =
+      observer;
+
+    console.info(
+      "[P6 LOGIN] Camera orientation matched to Register."
+    );
+  }
+
+  if (
+    document.readyState === "loading"
+  ) {
+    document.addEventListener(
+      "DOMContentLoaded",
+      boot,
+      {
+        once: true
+      }
+    );
+  } else {
+    boot();
+  }
+})();
+/* SWATCH_P6_LOGIN_CAMERA_MATCH_REGISTER_RUNTIME_END */
+
+
+
+
+</script>
+<script>
+(function(){
+  const obs = new MutationObserver(function(){
+    const active = document.querySelector('.screen.active');
+    const n = active ? Number((active.id || '').replace('step','')) : 1;
+    for (let i=1;i<=3;i++) {
+      const el=document.getElementById('nav'+i);
+      if(el) el.classList.toggle('on', i <= n);
+    }
+  });
+  document.querySelectorAll('.screen').forEach(el => obs.observe(el,{attributes:true,attributeFilter:['class']}));
+})();
+</script>
+</body>
+</html>
